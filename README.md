@@ -18,3 +18,7 @@ The project is at the storyboard stage. Next steps:
 - **By 19 December (final submission):** a photo of the packaging as another type of clue, a demo video and the final materials.
 
 Explore Al Dhafra. Stay connected with HeyDhafra.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
