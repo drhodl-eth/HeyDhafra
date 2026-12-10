@@ -36,6 +36,7 @@ The directory returns more than one possible producer. The guide asks about a pr
 | On the card | What it shows |
 | --- | --- |
 | Producer name | The business name from the source |
+| Product photo | From the producer's public listing, when available |
 | Why it matches | Whole dates, blue gift box |
 | Contact producer | Link to a verified public business contact or order page |
 | Source | Link to the listing used to verify the contact |
@@ -49,11 +50,11 @@ The visitor taps **Contact producer** and reaches the producer's own contact or 
 
 ## Data
 
-The directory lists local producers from public sources: business name, link to the region or event, products, public contact channel and the source URL. A producer is shown as a Liwa Festival seller only when a source confirms it. Test-only entries are labelled illustrative.
+The directory lists local producers from public sources: business name, connection to Al Dhafra or the festival, products, public contact channel and the source URL. A producer is shown as a Liwa Festival seller only when a source confirms it. Test-only entries are labelled illustrative.
 
 ## How we will test it
 
-Two people in the UAE start from a clue and search on their own. Success means they reach the right producer and open a way to contact them.
+Two people in the UAE start from a clue and search on their own. Success means they reach the right producer and open a way to contact them. Sessions are recorded only with consent, and names are removed before anything is published.
 
 ## Next
 
