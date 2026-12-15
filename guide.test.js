@@ -1,0 +1,104 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { answer } from "./guide.js";
+import { entry } from "./catalog.js";
+
+// Offline contract tests. Only the provider response is scripted. Live model
+// behaviour is checked separately with the scenarios in the README.
+function fixture(t, ...responses) {
+  const requests = [];
+  const ledger = [];
+  const meter = {
+    reserve(provider, units) {
+      ledger.push({ provider, units });
+      return ledger.length - 1;
+    },
+    settle(index, usage) {
+      ledger[index].usage = usage;
+    },
+  };
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    assert.equal(url, "https://api.anthropic.com/v1/messages");
+    assert.equal(ledger.length, requests.length + 1);
+    const body = JSON.parse(init.body);
+    assert.equal(body.tool_choice.name, "show_guide");
+    const content = body.messages[0].content;
+    requests.push(JSON.parse(content.find(part => part.type === "text").text));
+    const input = responses.shift();
+    assert.ok(input, "Unexpected extra call");
+    return Response.json({
+      content: [{ type: "tool_use", name: "show_guide", input }],
+      usage: { input_tokens: 120, output_tokens: 40 },
+    });
+  });
+  const history = [];
+  async function turn(text, extra = {}) {
+    history.push({ user: true, text });
+    const result = await answer(
+      { history, saved: [], ...extra },
+      { id: "test", ip: "192.0.2.1" },
+      { meter, dailyCents: 100 },
+    );
+    history.push({ user: false, text: result.text });
+    return result;
+  }
+  return { turn, requests, ledger };
+}
+
+test("A label search returns one directory card and its official contact", async t => {
+  const { turn, requests, ledger } = fixture(t, {
+    decision: "match", ids: ["unknown", "ghanayem", "liwa"],
+    reply: "The farm lists those figs in 25 g packs.", choices: ["More?"],
+  });
+  const label = "Freeze-Dried Turkey Brown Figs, 25 g";
+  const result = await turn(label);
+  assert.deepEqual(requests[0].conversation, [["visitor", label]]);
+  assert.deepEqual(result.ids, ["ghanayem"]);
+  assert.deepEqual(result.choices, []);
+  const farm = entry(result.ids[0]);
+  assert.match(farm.detail, /Turkey Brown figs/);
+  assert.equal(farm.contact, "https://ghanayem.ae/pages/contact");
+  assert.equal(ledger.length, 1);
+  assert.equal(ledger[0].provider, "anthropic");
+  assert.equal(ledger[0].usage.output_tokens, 40);
+});
+
+test("Clarification hides premature results and keeps the question for the next turn", async t => {
+  const question = "What was inside the dates?";
+  const { turn, requests } = fixture(t,
+    { decision: "clarify", ids: ["liwa"], reply: question, choices: ["Nuts", "Plain"] },
+    { decision: "match", ids: ["liwa"], reply: "The box and filling fit Liwa Dates Factory." },
+  );
+  const first = "I bought a box of dates in Liwa.";
+  const second = "Nuts, in a custom leather box.";
+  const clarification = await turn(first);
+  assert.deepEqual(clarification.ids, []);
+  assert.deepEqual(clarification.choices, ["Nuts", "Plain"]);
+  const match = await turn(second);
+  assert.deepEqual(requests[1].conversation, [
+    ["visitor", first], ["guide", question], ["visitor", second],
+  ]);
+  assert.deepEqual(match.ids, ["liwa"]);
+  assert.equal(entry(match.ids[0]).contact, "https://liwadates.com/contact-us/");
+});
+
+test("An unavailable result cannot display a seller card or invent a trip note", async t => {
+  const { turn } = fixture(t, {
+    decision: "unavailable", ids: ["liwa"], reply: "There is no honey listing.",
+    note: { evidence: "bought honey", summary: "You bought honey." },
+  });
+  const result = await turn("Who sells honey here?");
+  assert.deepEqual(result.ids, []);
+  assert.equal(result.note, null);
+});
+
+test("A fresh Arabic conversation sends only recognised saved IDs", async t => {
+  const { turn, requests } = fixture(t, {
+    decision: "browse", ids: ["liwa", "liwa", "unknown"], reply: "مصنع ليوا للتمور",
+  });
+  const result = await turn("ماذا حفظت؟", { ar: true, saved: ["liwa", "unknown"] });
+  assert.equal(requests[0].language, "Arabic");
+  assert.deepEqual(requests[0].saved, ["liwa"]);
+  assert.equal(requests[0].conversation.length, 1);
+  assert.deepEqual(result.ids, ["liwa"]);
+});

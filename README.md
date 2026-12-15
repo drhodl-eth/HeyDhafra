@@ -17,7 +17,18 @@ HeyDhafra is a personal AI guide to Al Dhafra. Visitors can type, speak or share
 3. Compare the explanation with the [producer’s listing](https://ghanayem.ae/products/dates). Open **Contact producer** to see how to reach the business. There is no need to submit the form.
 4. Save the result, refresh the page and open **Saved** to find it again.
 
-To test an ambiguous clue, try describing only a blue box of dates. The colour alone does not identify the seller.
+### Reproduce the December 15 checks
+
+Use a new conversation for each row. The following are separate technical checks of the live app. The two independent testers’ accounts appear below. Wording can vary between runs.
+
+| Try this | Observed result |
+| --- | --- |
+| Ask who sells “Freeze-Dried Turkey Brown Figs, 25 g”. | Ghanayem Farm, with the variety and pack size explained. |
+| Start with “I bought a box of dates in Liwa.” Then add “They were stuffed with nuts in a custom leather gift box.” | A clarifying question first, then a Liwa Dates Factory card with a contact link. |
+| Describe only a blue box of dates and say you have no more details. | No seller card. The earlier storyboard used fictional packaging. The working directory cannot verify a seller from box colour alone. |
+| Ask who sold you honey in Liwa. | No seller card. The directory has no honey listing. |
+
+A photo can also provide clues. Try attaching [the sample box](public/dates.jpg) without naming a seller. The image has no identifying label. A follow-up question is appropriate.
 
 This is a simulated purchase using public information from [Ghanayem Farm](https://ghanayem.ae/) and [Liwa Dates Factory](https://liwadates.com/). Neither seller’s presence at the festival has been confirmed. The test measures whether a visitor can reach the intended business. It does not establish that a repeat sale took place.
 
@@ -39,7 +50,7 @@ This is a simulated purchase using public information from [Ghanayem Farm](https
 
 Both testers tried voice, saved a business and reported that a new conversation retained relevant context. Finding a business still leaves a customer with a practical question. Which item should I order again?
 
-The next test will start with a saved business. Can a visitor find the exact item on the producer’s own website without repeating the original search? We will measure correct product selection and time to reach the listing. No purchase is required.
+The next test will cover product comparison and reordering, starting with a saved business. Can a visitor find the exact item on the producer’s own website without repeating the original search? We will measure correct product selection and time to reach the listing. No purchase is required.
 
 ## How it runs
 
@@ -71,7 +82,9 @@ Chat history, saves and trip notes stay in this browser. Up to six short notes, 
 
 ## Tools
 
-Built with Codex and OpenAI image generation. The interactive guide uses Anthropic.
+Codex assisted with implementation and tests. OpenAI image generation produced the illustrations. Claude Haiku 5.5 interprets text and photo clues using the directory in [catalog.js](catalog.js). [The guide](guide.js) only returns known directory IDs for cards. The app gets contact links from those records. Fish Audio handles speech recognition and synthesis.
+
+[Guide tests](guide.test.js) use scripted provider responses to check how the app handles clarification, result cards, saved IDs and unsupported requests. They run offline without credentials. Use the live scenarios above to evaluate the model’s actual recommendations.
 
 Explore Al Dhafra. Stay connected with HeyDhafra.
 
