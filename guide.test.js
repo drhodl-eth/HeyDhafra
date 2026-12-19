@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { answer } from "./guide.js";
-import { entry } from "./catalog.js";
+import { entry, inquiry } from "./catalog.js";
 
 // Offline contract tests. Only the provider response is scripted. Live model
 // behaviour is checked separately with the scenarios in the README.
@@ -101,4 +101,35 @@ test("A fresh Arabic conversation sends only recognised saved IDs", async t => {
   assert.deepEqual(requests[0].saved, ["liwa"]);
   assert.equal(requests[0].conversation.length, 1);
   assert.deepEqual(result.ids, ["liwa"]);
+});
+
+test("Tour enquiries use the confirmed contact, never a model URL", async t => {
+  const { turn } = fixture(t, { decision:"match", ids:["invalid","adventures"], reply:"Liwa Adventures" });
+  const result = await turn("Book a safari in Liwa");
+  assert.deepEqual(result.ids, ["adventures"]);
+  const url = new URL(inquiry(entry("adventures"), false));
+  assert.equal(url.origin + url.pathname, "https://wa.me/971505611540");
+  assert.match(url.searchParams.get("text"), /safari in Liwa/);
+  assert.equal(result.compare, false);
+});
+
+test("Vague clues permit comparison without guessing a seller", async t => {
+  const { turn } = fixture(t, {decision:"clarify",ids:["liwa"],reply:"What packaging?"});
+  const result = await turn("I bought dates");
+  assert.equal(result.compare,true);
+  assert.deepEqual(result.ids,[]);
+});
+
+test("Order links only use known products and localised text", () => {
+  for (const id of ["liwa","ghanayem"]) {
+    const item=entry(id);
+    assert.equal(inquiry(item,false,"unknown"),null);
+    for (const [key,en,ar] of item.products) {
+      for (const arabic of [true,false]) {
+        const link = new URL(inquiry(item,arabic,key));
+        assert.equal(link.hostname,"wa.me");
+        assert.ok(link.searchParams.get("text").includes(arabic ? ar : en));
+      }
+    }
+  }
 });

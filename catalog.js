@@ -1,6 +1,13 @@
 export const catalog = [
   {
     id: "ghanayem",
+    phone: "971507920666",
+    map: "23.1323996,53.8031078",
+    products: [
+      ["barhi", "Freeze-dried Barhi dates, 25 g", "تمر برحي مجفف بالتجميد، ٢٥ غ"],
+      ["brown", "Freeze-dried Turkey Brown figs, 25 g", "تين تركي براون مجفف بالتجميد، ٢٥ غ"],
+      ["jasm", "Freeze-dried Jasm Green figs, 25 g", "تين جاسم الأخضر مجفف بالتجميد، ٢٥ غ"],
+    ],
     image: "figs",
     name: "Ghanayem Farm",
     ar: "مزرعة غنايم",
@@ -16,6 +23,13 @@ export const catalog = [
   },
   {
     id: "liwa",
+    phone: "971545061225",
+    map: "Liwa Dates Factory, Muzairah, Al Dhafra, UAE",
+    products: [
+      ["nuts", "Dates stuffed with nuts", "تمور محشوة بالمكسرات"],
+      ["chocolate", "Chocolate-coated dates", "تمور مغطاة بالشوكولاتة"],
+      ["leather", "Leather gift box of dates", "علبة هدايا جلدية من التمور"],
+    ],
     image: "dates",
     name: "Liwa Dates Factory",
     ar: "مصنع ليوا للتمور",
@@ -30,7 +44,20 @@ export const catalog = [
     about: "https://liwadates.com/build-a-gift-box/",
   },
   {
+    id: "adventures",
+    name: "Liwa Adventures",
+    ar: "ليوا أدفنتشرز",
+    type: "Desert tours",
+    typeAr: "جولات صحراوية",
+    detail: "Liwa Adventure Tours & Safari offers desert safaris and dinner trips in Liwa Oasis. Ask the team about availability, pickup and prices.",
+    detailAr: "تقدم ليوا أدفنتشرز رحلات سفاري ورحلات عشاء في واحة ليوا. اسأل الفريق عن المواعيد ونقطة الانطلاق والأسعار.",
+    image: "dunes",
+    phone: "971505611540",
+    source: "https://liwaadventures.com/",
+  },
+  {
     id: "moreeb",
+    map: "Tel Moreeb, Liwa, Al Dhafra, UAE",
     image: "dunes",
     name: "Tel Moreeb",
     ar: "تل مرعب",
@@ -59,3 +86,15 @@ export const catalog = [
   },
 ];
 export const entry = (id) => catalog.find((item) => item.id === id);
+
+export function inquiry(item, ar, productId) {
+  if (!item.phone) return null;
+  const product = item.products?.find(([id]) => id === productId);
+  if (item.products && !product) return null;
+  const text = product
+    ? ar ? `مرحباً، أود طلب ${product[2]} مرة أخرى. هل هو متوفر وكم سعره؟`
+         : `Hi, I'd like to order this again: ${product[1]}. Is it available and how much is it?`
+    : ar ? "مرحباً، وجدتكم عبر HeyDhafra. هل يمكن معرفة مواعيد رحلات السفاري في ليوا وأسعارها ونقطة الانطلاق؟"
+         : "Hi, I found you on HeyDhafra. Could you share availability, prices and pickup options for a desert safari in Liwa?";
+  return "https://wa.me/" + item.phone + "?text=" + encodeURIComponent(text);
+}

@@ -1,3 +1,4 @@
+import { Actions, Compare } from "./Discovery";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -68,7 +69,18 @@ function App() {
   const [threads, setThreads] = remember("hd.threads", []);
   const [legacy, setLegacy] = remember("hd.preferences", "");
   const notes = tripNotes(threads, legacy, ar);
+  const [products, setProducts] = remember("hd.products", {});
+  function pick(id, product) {
+    setProducts(old => {
+      const list = old[id] || [];
+      const next = !product ? [] : list.includes(product)
+        ? list.filter(key => key !== product) : [...list, product];
+      return {...old, [id]:next};
+    });
+    if (product) setSaved(old => old.includes(id) ? old : [id,...old]);
+  }
   function toggleSaved(id) {
+    if (saved.includes(id)) pick(id, "");
     setSaved((old) =>
       old.includes(id) ? old.filter((other) => other !== id) : [id, ...old],
     );
@@ -302,24 +314,7 @@ function App() {
           <small>{ar ? item.typeAr : item.type}</small>
           <h3>{name(item)}</h3>
           {!compact && <p>{ar ? item.detailAr : item.detail}</p>}
-          <div className="links">
-            {item.contact && (
-              <a
-                className="primary"
-                href={item.contact}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t("Contact producer", "تواصل مع المنتج")} <ArrowUpRight />
-              </a>
-            )}
-            <a href={item.source} target="_blank" rel="noreferrer">
-              {item.contact
-                ? t("Source", "المصدر")
-                : t("Visitor guide", "دليل الزائر")}{" "}
-              <ArrowUpRight />
-            </a>
-          </div>
+          <Actions item={item} ar={ar} t={t} chosen={products[item.id] || []} pick={pick} saved={!compact} />
         </section>
         <button
           className="save"
@@ -604,6 +599,7 @@ function App() {
                             )}
                           </div>
                           <p dir="auto">{m.text}</p>
+                          {m.compare && <Compare {...{ar,t,products,pick}} />}
                           {m.ids
                             ?.map(entry)
                             .filter(Boolean)
@@ -698,6 +694,7 @@ function App() {
                   ar={ar}
                   t={t}
                   saved={saved}
+                  products={products} pick={pick}
                   toggle={toggleSaved}
                   enabled={access.guideEnabled && !busy && !draft && !photo}
                   ask={(name) => {

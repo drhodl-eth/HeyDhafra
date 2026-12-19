@@ -1,3 +1,4 @@
+import { Actions, Compare } from "./Discovery";
 import React, { useState } from "react";
 import {
   ArrowUpRight,
@@ -16,7 +17,7 @@ export function LocalImage({ image }) {
   return <img src={pictures[image]} alt="" />;
 }
 
-export function Explore({ ar, t, saved, toggle, ask, enabled }) {
+export function Explore({ ar, t, saved, toggle, ask, enabled, products, pick }) {
   const [filter, setFilter] = useState("all");
   const [selected, select] = useState(null);
   const title = (item) => (ar ? item.ar : item.name);
@@ -24,7 +25,7 @@ export function Explore({ ar, t, saved, toggle, ask, enabled }) {
   const filters = [
     ["all", t("All", "الكل")],
     ["food", t("Producers", "المنتجون")],
-    ["places", t("Places & events", "أماكن وفعاليات")],
+    ["places", t("Places & tours", "أماكن وجولات")],
   ];
   function bookmark(item) {
     const marked = saved.includes(item.id);
@@ -55,25 +56,7 @@ export function Explore({ ar, t, saved, toggle, ask, enabled }) {
           {bookmark(selected)}
         </div>
         <p>{ar ? selected.detailAr : selected.detail}</p>
-        <div className="links">
-          <a
-            className="primary"
-            href={selected.contact || selected.source}
-            rel="noreferrer"
-            target="_blank"
-          >
-            {selected.contact
-              ? t("Contact producer", "تواصل مع المنتج")
-              : t("Visitor guide", "دليل الزائر")}
-            <ArrowUpRight />
-          </a>
-          {selected.contact && (
-            <a href={selected.source} target="_blank" rel="noreferrer">
-              {t("Source", "المصدر")}
-              <ArrowUpRight />
-            </a>
-          )}
-        </div>
+        <Actions item={selected} ar={ar} t={t} />
         {enabled && (
           <button className="ask" onClick={() => ask(title(selected))}>
             {t("Ask Dhafra about this", "اسأل ظفرة عن هذا")}
@@ -95,10 +78,11 @@ export function Explore({ ar, t, saved, toggle, ask, enabled }) {
           </button>
         ))}
       </div>
+      {filter !== "places" && <Compare {...{ar,t,products,pick}} />}
       {catalog
         .filter(
           (item) =>
-            filter === "all" || Boolean(item.contact) === (filter === "food"),
+            filter === "all" || Boolean(item.products) === (filter === "food"),
         )
         .map((item) => (
           <div className="listing" key={item.id}>

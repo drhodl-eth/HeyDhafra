@@ -1,12 +1,21 @@
 # HeyDhafra
 
-**[Try HeyDhafra](https://heydhafra.com/app/)** · [Website](https://heydhafra.com/) · [Tester feedback](#what-two-independent-testers-found) · [Storyboard](storyboard.md)
+**[Try HeyDhafra](https://heydhafra.com/app/)** · [70-second demo](https://raw.githubusercontent.com/drhodl-eth/HeyDhafra/main/evidence/demo.mp4) · [Pitch deck](evidence/HeyDhafra.pdf) · [Pilot confirmation](evidence/partnership.md) · [Website](https://heydhafra.com/) · [Tester feedback](#what-two-independent-testers-found) · [Storyboard](storyboard.md)
 
-Tatweer Hackathon Edition 2 · Track 2 Community · Milestone 3
+Tatweer Hackathon Edition 2 · Track 2 Community · Final submission
 
 A visitor gets home from Liwa and wants to buy the same gift again. They remember the dates and the box. They never saved the seller’s name. How can a small producer in Al Dhafra hear from this customer again?
 
 HeyDhafra is a personal AI guide to Al Dhafra. Visitors can type, speak or share a photo. The guide asks for a distinguishing detail when needed, checks a local directory, explains a likely match and links to the producer’s own contact page.
+
+## Changes since Milestone 3
+
+- A tester wanted to compare products. Open **Explore Liwa**, then **Compare dates & figs**. Six choices from two producers show differences in variety, packaging and filling. An ambiguous dates query also offers comparison.
+- A tester wanted an easier way to reorder. Save a specific item, reopen **Saved** and choose **Order again via WhatsApp**. The draft asks the seller about that item. Only the visitor can send it.
+- A tester asked for help with routes. **Map** opens Google Maps for [Ghanayem](https://ghanayem.ae/pages/contact), [Liwa Dates Factory](https://liwadates.com/contact-us/) and Tel Moreeb. Confirm access with the business before visiting.
+- Liwa Adventure Tours & Safari agreed to a [free pilot](evidence/partnership.md). Ask **Who offers a desert safari in Liwa?** and open the operator's card. It uses the booking channel the operator confirmed.
+
+The [walkthrough](evidence/demo.mp4) uses screen captures from a separate demonstration on 19 December. The two testers described below tried the earlier version. No follow-up test of the changes with those testers has taken place yet.
 
 ## Try the working prototype
 
@@ -50,7 +59,17 @@ This is a simulated purchase using public information from [Ghanayem Farm](https
 
 Both testers tried voice, saved a business and reported that a new conversation retained relevant context. Finding a business still leaves a customer with a practical question. Which item should I order again?
 
-The next test will cover product comparison and reordering, starting with a saved business. Can a visitor find the exact item on the producer’s own website without repeating the original search? We will measure correct product selection and time to reach the listing. No purchase is required.
+In the next test, visitors will choose a product, return later and try to contact the right seller. I will measure correct choices and time to reach the enquiry draft. A link click alone cannot establish an order.
+
+## Alternatives and limits
+
+[Google Lens](https://search.google/ways-to-search/lens/) can search using an image. [Google Maps](https://support.google.com/maps/answer/7280933) lets visitors save places. A visitor who remembers only a filling or a box can also try a general web search. HeyDhafra asks for a distinguishing clue, checks a small Al Dhafra directory and connects the likely match to a saved product and a draft enquiry. It works with English and Arabic input. A match is only as good as the directory. A missing seller or a common product can leave the question unresolved.
+
+## Operating the pilot
+
+I maintain the directory and check products against seller pages. A new operator can confirm a contact route without installing software. The pilot is free to businesses. The app limits estimated provider spend to $5 per day for the guide and $2 for voice, or up to $210 over 30 days at those limits. These are budget settings, not measured costs. Hosting, domain renewal and time spent maintaining listings are separate. Directory browsing and saving still work without AI.
+
+Before expanding, I would ask participating businesses for aggregate counts of relevant enquiries and resulting orders. That would show whether visitors reconnect after a trip. A local tourism sponsor could fund a larger directory if those results justify it. No sponsor or sales figures are claimed.
 
 ## How it runs
 
