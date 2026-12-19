@@ -1,6 +1,6 @@
 # HeyDhafra
 
-[Open the app](https://heydhafra.com/app/) · [Guide for judges](JUDGES.md) · [Watch the demo (2 min 5 sec)](https://raw.githubusercontent.com/drhodl-eth/HeyDhafra/main/evidence/demo.mp4) · [Pitch deck](evidence/HeyDhafra.pdf) · [Pilot confirmation](evidence/partnership.md)
+[Open the app](https://heydhafra.com/app/) · [Guide for judges](JUDGES.md) · [Watch the demo (2 min 5 sec)](https://heydhafra.com/demo/) · [Pitch deck](evidence/HeyDhafra.pdf) · [Pilot confirmation](evidence/partnership.md)
 
 **Tatweer Hackathon, Edition 2 · Track 2 Community**
 
@@ -19,9 +19,9 @@ HeyDhafra helps visitors find the seller again. Describe a purchase in English o
   <img src="evidence/saved.png" width="38%" alt="The saved product includes a WhatsApp enquiry for dates stuffed with nuts." />
 </p>
 
-The [video](evidence/demo.mp4) recreates a voice session using the app’s interface and actual guide responses to a simulated purchase. The three voices are synthetic (Fish Audio). Timing is edited. The screenshots show a separate run. A match cannot confirm a past purchase or festival attendance.
+The [video](https://heydhafra.com/demo/) recreates a voice session using the app’s interface and actual guide responses to a simulated purchase. The timing is edited and Fish Audio supplies all three voices. The screenshots show a separate run. The live draft now mentions HeyDhafra so businesses can recognise referrals. A match cannot confirm a past purchase or festival attendance.
 
-[English captions](evidence/HeyDhafra.en.srt) · Music by Ahjay Stelino, “Driving Ambition” from [Mixkit](https://mixkit.co/free-stock-music/instrument/strings/).
+[Download the MP4](https://raw.githubusercontent.com/drhodl-eth/HeyDhafra/main/evidence/demo.mp4) · [English captions](evidence/HeyDhafra.en.srt) · Music by Ahjay Stelino, “Driving Ambition” from [Mixkit](https://mixkit.co/free-stock-music/instrument/strings/).
 
 ## Changes since Milestone 3
 
@@ -43,7 +43,7 @@ Choose **Settings > New conversation** for each example. Earlier notes can still
 - **A specific label.** “Freeze-Dried Turkey Brown Figs, 25 g” led to Ghanayem Farm. The variety and weight match its listing.
 - **Only a colour.** A blue box with no other details gave no seller card. The [early storyboard](storyboard.md) used a fictional box. Colour alone cannot identify a producer in the live directory.
 - **A missing product.** A request for a honey seller returned no seller card. There is no honey listing.
-- **A photo.** Try [this unlabelled box](public/dates.jpg). The guide asked for another clue.
+- **Two images.** Attach the [sample label](evidence/sample-label.jpg) without typing. The guide read the variety and weight and suggested Ghanayem Farm. For the [unlabelled box](public/dates.jpg), it asked for another clue. Both images are examples.
 
 ## Alternatives
 
@@ -78,7 +78,7 @@ Keep basic access free, with a limited allowance for a standard model. Test zero
 
 Before charging, I would compare both models on the same English and Arabic clues, including cases where the seller is missing. I would measure correct matches, wrong referrals and cost per correct match. A paid option only makes sense if it improves results enough for visitors to choose it. I would test whether credit sales cover provider fees and subsidise free searches before expanding.
 
-Both testers reported reaching a seller’s contact page. To measure local impact, I would ask participating businesses for aggregate counts of HeyDhafra enquiries that led to repeat orders or bookings. Sales remain unmeasured.
+Both testers reported reaching a seller’s contact page. To measure local impact, I would ask each participating business for monthly totals of enquiries mentioning HeyDhafra and how many led to a repeat order or booking. Visitors can edit the draft, so some referrals may go uncounted. Sales remain unmeasured.
 
 ## AI and privacy
 
@@ -101,7 +101,7 @@ Local deletion affects this browser. Hosting and AI providers apply their own re
 
 ### AI tools used
 
-Claude interprets clues against the [local directory](catalog.js). [The guide](guide.js) filters the model’s suggested IDs, and [the interface](Discovery.jsx) takes contact links from directory records. Fish Audio handles transcription and speech. Codex assisted with implementation, testing and documentation. OpenAI image generation produced the illustrations.
+Claude interprets clues against the [local directory](catalog.js). [The guide](guide.js) filters the model’s suggested IDs, and [the interface](Discovery.jsx) takes contact links from directory records. Fish Audio handles transcription and speech and supplied the three demo voices. Codex assisted with implementation, testing, documentation and demo production. OpenAI image generation produced the illustrations.
 
 [Guide tests](guide.test.js) check the context sent to Claude. [Usage tests](cloudMeter.test.js) check what the server writes to SQLite. Both run offline with synthetic data.
 
@@ -118,7 +118,7 @@ npm run build
 npm start
 ```
 
-Open [the local app](http://127.0.0.1:4187/app/). The local server accepts loopback requests only. Without keys you can browse the directory and save businesses. Use the [live demo](https://heydhafra.com/app/) to try AI and voice without configuring your own credentials.
+Open [the local app](http://127.0.0.1:4187/app/). The local server accepts loopback requests only. Without keys, **Browse the directory** opens the catalogue. You can compare, save and prepare enquiries, or [watch the local film](http://127.0.0.1:4187/demo/). Use the [live demo](https://heydhafra.com/app/) to try AI and voice without configuring your own credentials.
 
 [Guide tests](guide.test.js) use scripted provider responses to check how the app handles clarification, result cards, saved IDs and unsupported requests. They run offline without credentials. Live responses can differ from these fixtures.
 

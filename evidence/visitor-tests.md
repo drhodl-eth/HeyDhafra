@@ -38,6 +38,6 @@ Visitors can save an individual product and open a WhatsApp draft that names it 
 
 Both participants also tried voice and saving a business. Both reported that a new chat retained relevant context. Neither reported a blocker in the assigned task.
 
-The [19 December changes](https://github.com/drhodl-eth/HeyDhafra/commit/e715e99c147ab4df49c034e1d58fbf86a60bc567) still need a visitor retest. The [walkthrough](demo.mp4) shows a separate demonstration in which Liwa Dates Factory appeared. It is not a recording of Participant B.
+The [19 December changes](https://github.com/drhodl-eth/HeyDhafra/commit/e715e99c147ab4df49c034e1d58fbf86a60bc567) still need a visitor retest. The [walkthrough](https://heydhafra.com/demo/) shows a separate demonstration in which Liwa Dates Factory appeared. It is not a recording of Participant B.
 
 For the next test, ask visitors to return later and prepare an enquiry for the original item without help. Check the draft against the intended seller and product before anyone sends it. Record incorrect matches and time to the correct draft. Only a business can confirm a resulting order.
