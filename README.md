@@ -55,9 +55,28 @@ The pilot covers [two food producers](catalog.js). The guide can suggest a likel
 
 ## Running the pilot
 
-I check listings against the businesses’ own pages. Businesses pay nothing and handle enquiries themselves. The app caps estimated AI spending at $5 per day for the guide and $2 for voice. At both limits that comes to $210 over 30 days, before hosting, domain renewal and maintenance time. Actual costs depend on usage. Browsing and saving work without AI.
+**The pilot is free for visitors and local businesses.** I cover the operating costs and check listings against each business’s own pages. Visitors contact the seller directly. HeyDhafra takes no commission. As the directory grows, I would ask each business to confirm its contact details and product changes before festival season.
 
-The next test is whether a visitor can return later and find the right product. I would measure time to the correct draft and ask businesses how many enquiries led to orders or bookings. So far the tests show contact page visits. Sales remain unmeasured.
+### What usage costs today
+
+The MVP uses one guide model, [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview). Voice adds transcription and speech synthesis through Fish Audio. Visitors can already browse, compare, save and contact a business without calling either provider.
+
+| Example for 1,000 requests across multiple days, one reply each | Estimated API budget (USD) |
+| --- | ---: |
+| Text only, assuming 3,000 input and 200 output tokens per request | $0.40 |
+| Same model usage plus 10 seconds of speech input and 150 UTF-8 bytes of spoken output per reply | $8.90 |
+
+These examples use [the app’s cost calculations](session.js) and [voice allowances](fish.js), with one synthesis attempt per reply. The voice example includes $1 for transcription and $7.50 reserved for synthesis. Actual bills depend on usage, language, retries and provider rates. Photos and longer conversations can increase input costs.
+
+[Daily limits](worker.js) are $5 for the guide and $2 for voice across the pilot. At both limits the budget is $210 over 30 days, excluding hosting, the domain and time spent checking listings. [Session and IP limits](cloudMeter.js) restrict heavy use. If a budget runs out, visitors can still use **Explore Liwa** and **Saved**.
+
+### What I would test next
+
+Keep basic access free, with a limited allowance for a standard model. Test zero-price models for this tier, subject to availability and quality checks. For harder searches, let visitors choose a more capable model using prepaid credits. Show the maximum charge before each request, price voice separately and let visitors set a spending limit. The MVP has no model selector or paid plans.
+
+Before charging, I would compare both models on the same English and Arabic clues, including cases where the seller is missing. I would measure correct matches, wrong referrals and cost per correct match. A paid option only makes sense if it improves results enough for visitors to choose it. I would test whether credit sales cover provider fees and subsidise free searches before expanding.
+
+Both testers reached a seller’s contact page. To measure local impact, I would ask participating businesses for aggregate counts of HeyDhafra enquiries that led to repeat orders or bookings. Sales remain unmeasured.
 
 ## AI and data
 
@@ -88,7 +107,7 @@ Open [the local app](http://127.0.0.1:4187/app/). The local server accepts loopb
 Use only credentials and limits authorised for this project. Configure server environment variables outside version control. Generic keys are ignored. The minimum enabled global daily allowance is 5 US cents for Anthropic or 1 US cent for Fish. Blank values keep a provider off.
 
 - Anthropic: `HEYDHAFRA_ANTHROPIC_API_KEY` and `HEYDHAFRA_ANTHROPIC_DAILY_CENTS` (US cents). Set a separate workspace spend limit in Claude Console. For standard Claude Haiku 5.5 pricing the local ledger reserves 100,000 input tokens and 420 output tokens per turn ($0.01021), then settles from the reported usage. Missing usage leaves the reservation in place. This estimate assumes the standard short-context rate of $0.10 and $0.50 per million tokens respectively. Recheck [pricing](https://platform.claude.com/docs/en/about-claude/pricing) before changing models or rates.
-- Fish Audio uses `HEYDHAFRA_FISH_API_KEY` or an explicitly selected private `HEYDHAFRA_FISH_KEY_FILE` containing FISH_AUDIO_API_KEY. Set `HEYDHAFRA_FISH_DAILY_CENTS` in US cents. This local allowance applies only to requests from this application. It charges every synthesis attempt, including fallback, at the conservative list rate of $50 per million UTF-8 bytes. Transcription is capped at 24 seconds server-side and charged at $0.36 per hour, rounded up to whole seconds. Check [Fish Audio pricing](https://fish.audio/app/developers/) when rates change. Legacy count-only configurations use HEYDHAFRA_FISH_DAILY_REQUESTS when the cents setting is absent.
+- Fish Audio uses `HEYDHAFRA_FISH_API_KEY` or an explicitly selected private `HEYDHAFRA_FISH_KEY_FILE` containing FISH_AUDIO_API_KEY. Set `HEYDHAFRA_FISH_DAILY_CENTS` in US cents. This local allowance applies only to requests from this application. It charges every synthesis attempt, including fallback, using a local allowance of $50 per million UTF-8 bytes. Transcription is capped at 24 seconds server-side and budgeted at $0.36 per hour, rounded up to whole seconds. Check [Fish Audio pricing](https://fish.audio/app/developers/) when rates change. Legacy count-only configurations use HEYDHAFRA_FISH_DAILY_REQUESTS when the cents setting is absent.
 
 The local SQLite ledger in .usage.sqlite persists across restarts. Keep this file private. It stores usage, timestamps, pseudonymous session and IP digests, and a signing secret. The HttpOnly cookie lasts 24 hours. Each provider reserves its own allowance before each outgoing attempt. A session can consume up to 25% of its daily allowance, an IP up to 50%, rounded down. Days follow Dubai time. All providers together allow 12, 24 and 30 attempts per rolling minute per session, IP and server respectively. Concurrency limits for inbound operations are 1, 2 and 3. Localhost clients share the same loopback IP. Forwarded headers are ignored. Before serving behind a proxy, configure a trusted client address source and HTTPS cookies. Distributed instances must share one atomic ledger.
 
