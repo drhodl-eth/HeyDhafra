@@ -159,8 +159,13 @@ export async function answer(data, identity, {key, meter, dailyCents}) {
     !tool.input_schema.properties.decision.enum.includes(input.decision) ||
     /https?:\/\/|www\.|wa\.me\/|(?:\d[ .()-]*){8,}/iu.test(input.reply)
   ) return noMatch(ar);
+  // After a match, keep the explanation and drop a repeated follow-up question.
+  const reply = input.reply.trim();
+  const explanation = input.decision === "match"
+    ? reply.replace(/([.!])\s+[^.!?؟]+[?؟]$/u, "$1")
+    : reply;
   return {
-    text: input.reply,
+    text: explanation,
     compare: ["clarify", "browse"].includes(input.decision) &&
       /\b(dates|figs?|barhi|jasm)\b|تمر|تمور|تين/i.test(history.filter(m => m.user).slice(-2).map(m => m.text).join(" ")) &&
       !input.ids.some(id => entry(id) && !entry(id).products),

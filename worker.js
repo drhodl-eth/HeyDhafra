@@ -1,4 +1,5 @@
 import { Buffer } from "node:buffer";
+import { movieBytes, movieRange, clipMovie } from "./demoRange.js";
 import { cloudMeter } from "./cloudMeter.js";
 import { answer } from "./guide.js";
 import { fishClient, pcmClip } from "./fish.js";
@@ -85,7 +86,7 @@ export class Budget {
 }
 
 export default {
-  async fetch(request,env) {
+  async fetch(request,env,ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
     if (url.hostname === "www.heydhafra.com" || (url.origin === origin && path === "/app"))
@@ -115,6 +116,28 @@ export default {
     h.set("Permissions-Policy","microphone=(self), geolocation=(), camera=()");
     h.set("Strict-Transport-Security","max-age=86400");
     if (path === "/" || path === "/app/") h.set("Cache-Control","no-cache");
+    if (path === "/demo/HeyDhafra.mp4" && result.status === 200) {
+      const size = Number(h.get("Content-Length")) || movieBytes;
+      if (!Number.isSafeInteger(size) || size <= 0) return response;
+      h.set("Accept-Ranges", "bytes");
+      const validator = request.headers.get("If-Range");
+      if (!response.body || (validator && validator !== h.get("ETag"))) return response;
+      const range = movieRange(request.headers.get("Range"), size);
+      if (range === false) {
+        ctx.waitUntil(response.body.cancel());
+        return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + size } });
+      }
+      if (range) {
+        const { start, end } = range;
+        h.set("Content-Range", `bytes ${start}-${end}/${size}`);
+        h.set("Cache-Control", "private, no-store");
+        h.delete("Content-Length");
+        const stream = new FixedLengthStream(end - start + 1);
+        // A viewer can cancel a seek before the last byte arrives.
+        ctx.waitUntil(clipMovie(response.body, range).pipeTo(stream.writable).catch(() => {}));
+        return new Response(stream.readable, { status: 206, headers: h });
+      }
+    }
     return response;
   }
 };

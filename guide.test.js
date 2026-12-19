@@ -188,3 +188,12 @@ test("Repeat enquiries go to the business WhatsApp channel with a product and re
     }
   }
 });
+
+test("A match ends with the evidence instead of asking for an already supplied detail", async t => {
+  const { turn } = fixture(t, {
+    decision: "match", ids: ["liwa"], reply: "العلبة الجلدية تطابق وصف مصنع ليوا. هل العلبة جلدية؟",
+  });
+  const result = await turn("العلبة جلدية والتمر محشو بالمكسرات", { ar:true });
+  assert.equal(result.text, "العلبة الجلدية تطابق وصف مصنع ليوا.");
+  assert.deepEqual(result.ids, ["liwa"]);
+});

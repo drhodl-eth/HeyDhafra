@@ -1,4 +1,5 @@
 import { answer } from "./guide.js";
+import { movieRange } from "./demoRange.js";
 import { createMeter } from "./meter.js";
 import { synthesize, transcribe, voiceConfigured } from "./voice.js";
 import { createServer } from "node:http";
@@ -121,13 +122,12 @@ createServer(async (req, res) => {
     const movie = new URL("./dist/demo/HeyDhafra.mp4", import.meta.url);
     const size = (await stat(movie).catch(() => null))?.size;
     if (!size) return send(404, {});
-    const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
-    const start = range ? Number(range[1]) : 0;
-    const end = range?.[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
-    if (start > end) {
+    const range = movieRange(req.headers.range, size);
+    if (range === false) {
       res.writeHead(416, { "Content-Range": "bytes */" + size }).end();
       return;
     }
+    const { start, end } = range || { start: 0, end: size - 1 };
     res.writeHead(range ? 206 : 200, {
       "Content-Type": "video/mp4",
       "Accept-Ranges": "bytes",
