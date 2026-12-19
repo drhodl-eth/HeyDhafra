@@ -23,14 +23,14 @@ The screenshots and video come from a demo on 19 December. The purchase is ficti
 
 ## Changes since Milestone 3
 
-Two people tested the earlier version independently, each playing a returning visitor. Both reached a producer’s contact page, tried voice, saved a business and reported that the guide remembered details in a new chat.
+Two people independently tried simulated purchases as returning visitors. **Both reported reaching a producer’s contact page without knowing the seller’s name.** Only the first identified the business in writing.
 
-| What the visitor tried | What I changed after their feedback |
-| --- | --- |
-| The first tester entered “Freeze-Dried Turkey Brown Figs, 25 g” from a label. They found [Ghanayem Farm](https://ghanayem.ae/products/organic-freeze-dried-figs) and wanted to compare similar products and plan a visit. | **Explore Liwa** now lets visitors compare six products from two producers. **Map** opens Google Maps for the farm, Liwa Dates Factory and Tel Moreeb. Visitors should check access with the producer. |
-| The second tester started with a box of dates. Follow-up questions brought out the filling and packaging. They wanted to reorder a saved item more easily. | Visitors can now save individual products under each business and reopen a WhatsApp draft with the item already named. |
+| Starting clue | What the tester wanted next | What changed |
+| --- | --- | --- |
+| A partial fig label led to Ghanayem Farm. | Compare similar products and plan a visit. | **Explore Liwa** now compares six items and links to Google Maps. |
+| Follow-up questions about a box of dates brought out the nut filling and leather packaging. | Reorder the same gift later. | **Saved** now keeps the product with the seller and opens a WhatsApp draft naming the item. |
 
-The second tester did not name the seller in their feedback. The Liwa Dates Factory result above comes from a separate run. Neither tester has tried the revised flow yet.
+[Read the test method, feedback excerpts and retest plan](evidence/visitor-tests.md). These findings describe the earlier prototype. The revised flow awaits a second test.
 
 [Liwa Adventure Tours & Safari](evidence/partnership.md) also joined the free pilot. Ask `Who offers a desert safari in Liwa?` or select **Liwa Adventures** in **Explore Liwa**. **Ask on WhatsApp** opens the operator’s preferred booking channel with questions about availability, price and pickup.
 
