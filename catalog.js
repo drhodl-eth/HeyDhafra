@@ -8,6 +8,11 @@ export const catalog = [
       ["brown", "Freeze-dried Turkey Brown figs, 25 g", "تين تركي براون مجفف بالتجميد، ٢٥ غ"],
       ["jasm", "Freeze-dried Jasm Green figs, 25 g", "تين جاسم الأخضر مجفف بالتجميد، ٢٥ غ"],
     ],
+    listings: {
+      barhi: "https://ghanayem.ae/products/dates",
+      brown: "https://ghanayem.ae/products/organic-freeze-dried-figs",
+      jasm: "https://ghanayem.ae/products/organic-freeze-dried",
+    },
     image: "figs",
     name: "Ghanayem Farm",
     ar: "مزرعة غنايم",
@@ -23,13 +28,19 @@ export const catalog = [
   },
   {
     id: "liwa",
-    phone: "971545061225",
+    // The WhatsApp link on the seller’s site is separate from the shop phone.
+    phone: "971545317473",
     map: "Liwa Dates Factory, Muzairah, Al Dhafra, UAE",
     products: [
       ["nuts", "Dates stuffed with nuts", "تمور محشوة بالمكسرات"],
       ["chocolate", "Chocolate-coated dates", "تمور مغطاة بالشوكولاتة"],
       ["leather", "Leather gift box of dates", "علبة هدايا جلدية من التمور"],
     ],
+    listings: {
+      nuts: "https://liwadates.com/product-category/dates/stuffed-dates/",
+      chocolate: "https://liwadates.com/product-category/dates/coated-dates/",
+      leather: "https://liwadates.com/product/leather-box/",
+    },
     image: "dates",
     name: "Liwa Dates Factory",
     ar: "مصنع ليوا للتمور",
@@ -53,7 +64,7 @@ export const catalog = [
     detailAr: "تقدم ليوا أدفنتشرز رحلات سفاري ورحلات عشاء في واحة ليوا. اسأل الفريق عن المواعيد ونقطة الانطلاق والأسعار.",
     image: "dunes",
     phone: "971505611540",
-    source: "https://liwaadventures.com/",
+    source: "https://liwaadventures.com/tour/best-liwa-desert-safari/",
   },
   {
     id: "moreeb",
@@ -92,8 +103,8 @@ export function inquiry(item, ar, productId) {
   const product = item.products?.find(([id]) => id === productId);
   if (item.products && !product) return null;
   const text = product
-    ? ar ? `مرحباً، أود طلب ${product[2]} مرة أخرى. هل هو متوفر وكم سعره؟`
-         : `Hi, I'd like to order this again: ${product[1]}. Is it available and how much is it?`
+    ? ar ? `مرحباً، وجدتكم عبر HeyDhafra وأود طلب ${product[2]} مرة أخرى. هل هو متوفر وكم سعره؟`
+         : `Hi, I found you on HeyDhafra. I’d like to order ${product[1]} again. Is it available and how much is it?`
     : ar ? "مرحباً، وجدتكم عبر HeyDhafra. هل يمكن معرفة مواعيد رحلات السفاري في ليوا وأسعارها ونقطة الانطلاق؟"
          : "Hi, I found you on HeyDhafra. Could you share availability, prices and pickup options for a desert safari in Liwa?";
   return "https://wa.me/" + item.phone + "?text=" + encodeURIComponent(text);

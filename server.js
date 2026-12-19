@@ -2,7 +2,9 @@ import { answer } from "./guide.js";
 import { createMeter } from "./meter.js";
 import { synthesize, transcribe, voiceConfigured } from "./voice.js";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { pipeline } from "node:stream/promises";
 import { extname } from "node:path";
 
 const port = Number(process.env.PORT || 4187);
@@ -31,6 +33,7 @@ const mime = {
   ".html": "text/html; charset=utf-8",
   ".jpg": "image/jpeg",
   ".woff2": "font/woff2",
+  ".vtt": "text/vtt; charset=utf-8",
 };
 createServer(async (req, res) => {
   const send = (code, obj) =>
@@ -114,8 +117,30 @@ createServer(async (req, res) => {
       active.delete(identity.id);
     }
   }
-  const file = ["/", "/app", "/app/"].includes(path) ? "/index.html" : path;
-  if (!/^\/(assets\/)?[\w.-]+$/.test(file) || !mime[extname(file)])
+  if (path === "/demo/HeyDhafra.mp4") {
+    const movie = new URL("./dist/demo/HeyDhafra.mp4", import.meta.url);
+    const size = (await stat(movie).catch(() => null))?.size;
+    if (!size) return send(404, {});
+    const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
+    const start = range ? Number(range[1]) : 0;
+    const end = range?.[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start > end) {
+      res.writeHead(416, { "Content-Range": "bytes */" + size }).end();
+      return;
+    }
+    res.writeHead(range ? 206 : 200, {
+      "Content-Type": "video/mp4",
+      "Accept-Ranges": "bytes",
+      "Content-Length": end - start + 1,
+      ...(range && { "Content-Range": `bytes ${start}-${end}/${size}` }),
+    });
+    if (req.method === "HEAD") return res.end();
+    await pipeline(createReadStream(movie, { start, end }), res).catch(() => res.destroy());
+    return;
+  }
+  const file = ["/", "/app", "/app/"].includes(path) ? "/index.html"
+    : ["/demo", "/demo/"].includes(path) ? "/demo/index.html" : path;
+  if (!/^\/((?:assets|demo)\/)?[\w.-]+$/.test(file) || !mime[extname(file)])
     return send(404, {});
   try {
     const body = await readFile(new URL("./dist" + file, import.meta.url));

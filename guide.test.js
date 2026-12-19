@@ -154,3 +154,37 @@ test("Guide sends bounded context and excludes unrelated browser data", async t 
   assert.deepEqual(context.conversation,Array(10).fill(["visitor","x".repeat(800)]));
   assert.deepEqual(context.journal,Array(6).fill({recorded:"2026-12-19",note:"a".repeat(250)}));
 });
+
+test("No match never names an unrelated business, even if the model suggests one", async t => {
+  const { turn } = fixture(t,
+    { decision:"unavailable", ids:["liwa"], reply:"Try Liwa Dates Factory for honey." },
+    { decision:"match", ids:["missing"], reply:"The Market sold it." },
+    { decision:"match", ids:["liwa"], reply:"Contact https://example.org/ instead." },
+    { decision:"unavailable", ids:[], reply:"اتصل بمصنع ليوا للتمور" },
+  );
+  for (const text of ["Who sells honey?", "Which market?", "How can I contact them?"]) {
+    const result = await turn(text);
+    assert.deepEqual(result.ids, []);
+    assert.match(result.text, /couldn’t find a match/);
+    assert.doesNotMatch(result.text, /Factory|Market|example/);
+  }
+  const result = await turn("من يبيع العسل؟", { ar:true });
+  assert.match(result.text, /لم أجد/);
+  assert.deepEqual(result.ids, []);
+});
+
+test("Repeat enquiries go to the business WhatsApp channel with a product and referral source", () => {
+  for (const [id, phone] of [["liwa", "971545317473"], ["ghanayem", "971507920666"]]) {
+    const producer = entry(id);
+    assert.equal(inquiry(producer, false), null);
+    assert.deepEqual(Object.keys(producer.listings).sort(), producer.products.map(([key]) => key).sort());
+    for (const [key] of producer.products) {
+      assert.equal(new URL(producer.listings[key]).origin, new URL(producer.source).origin);
+      for (const ar of [true, false]) {
+        const draft = new URL(inquiry(producer, ar, key));
+        assert.equal(draft.origin + draft.pathname, "https://wa.me/" + phone);
+        assert.match(draft.searchParams.get("text"), /HeyDhafra/);
+      }
+    }
+  }
+});

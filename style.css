@@ -158,6 +158,12 @@ h1 {
   width: 21px;
   height: 21px;
 }
+.watchDemo {
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .heroCopy small {
   display: block;
   font-size: 14px;
@@ -684,6 +690,9 @@ h1 {
 .voiceBar > svg {
   width: 24px;
 }
+.voiceBar > svg:first-child {
+  margin-inline-start: 0;
+}
 .voiceBar.active {
   color: white;
   background: var(--green);
@@ -989,6 +998,8 @@ form input[type="text"] {
   font-weight: 750;
 }
 .error {
+  flex-wrap: wrap;
+  gap: 6px 12px;
   color: #983515;
   font-size: 0.82em;
   padding: 7px 3px;

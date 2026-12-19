@@ -149,8 +149,8 @@ export default function Landing({ t, ar, setAr }) {
             </h1>
             <p>
               {t(
-                "Meet Dhafra. Explore Liwa with a guide who remembers what you loved and helps you find it again when you get home.",
-                "تعرّف على ظفرة، دليلتك في ليوا. تتذكّر ما أحببت وتساعدك في العثور على المنتجين المحليين بعد عودتك إلى المنزل.",
+                "Remember the gift but forgot the seller? Tell Dhafra what you bought in Liwa. Find a likely match and get back in touch when you’re home.",
+                "تتذكر الهدية ونسيت اسم البائع؟ أخبر ظفرة بما اشتريته في ليوا لتساعدك في العثور على البائع والتواصل معه بعد عودتك.",
               )}
             </p>
             <a className="dark launch" href="/app/">
@@ -158,10 +158,9 @@ export default function Landing({ t, ar, setAr }) {
               {t("Try the app", "جرّب التطبيق")}
             </a>
             <small>
-              {t(
-                "Try the iPhone experience in your browser.",
-                "جرّب تجربة الآيفون في متصفحك.",
-              )}
+              <a className="watchDemo" href="/demo/">
+                {t("Watch the demo · 2 min 5 sec", "شاهد العرض · دقيقتان و٥ ثوانٍ")}
+              </a>
             </small>
           </div>
           <a
@@ -195,8 +194,8 @@ export default function Landing({ t, ar, setAr }) {
             </p>
             <p>
               {t(
-                "Check the match, open the producer’s own contact page and save the farm for your next visit.",
-                "راجع النتيجة وافتح صفحة التواصل مع المنتج واحفظ المزرعة لزيارتك القادمة.",
+                "Check the listing and save the item with its producer. Next time, open a WhatsApp draft that already names the gift.",
+                "راجع النتيجة واحفظ المنتج مع بيانات البائع. في المرة القادمة، افتح مسودة واتساب تتضمن اسم الهدية.",
               )}
             </p>
             <a href="/app/">

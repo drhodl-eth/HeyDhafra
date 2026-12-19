@@ -109,14 +109,22 @@ function App() {
   const [access, setAccess] = useState({
     guideEnabled: false,
     voiceEnabled: false,
+    checking: true,
   });
   useEffect(() => {
     if (!guide) return;
     const controller = new AbortController();
     fetch("/api/availability", { signal: controller.signal })
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) throw Error("unavailable");
+        return response.json();
+      })
       .then(setAccess)
-      .catch(() => {});
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setAccess({ guideEnabled: false, voiceEnabled: false });
+        }
+      });
     return () => controller.abort();
   }, [guide]);
   const [busy, setBusy] = useState(false);
@@ -407,7 +415,9 @@ function App() {
           maxLength={800}
           onChange={(e) => setDraft(e.target.value)}
           placeholder={
-            !access.guideEnabled
+            access.checking
+              ? t("Connecting…", "جارٍ الاتصال…")
+              : !access.guideEnabled
               ? t("AI is paused", "الذكاء الاصطناعي متوقف")
               : listening
                 ? t("Listening…", "أستمع…")
@@ -473,6 +483,11 @@ function App() {
               {t("Retry", "أعد المحاولة")}
             </button>
           )}
+          {messages.at(-1)?.user && (
+            <button onClick={() => openPanel("directory")}>
+              {t("Explore Liwa", "استكشف ليوا")}
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -509,6 +524,13 @@ function App() {
             {t("Liwa, Al Dhafra", "ليوا، الظفرة")}
             <ChevronRight />
           </button>
+          {!access.checking && !access.guideEnabled ? (
+            <button className="voiceBar" onClick={() => openPanel("directory")}>
+              <Compass />
+              <span>{t("Browse the directory", "تصفح الدليل")}</span>
+              <ChevronRight />
+            </button>
+          ) : (
           <button
             className={"voiceBar" + (voice.live ? " active" : "")}
             disabled={
@@ -523,7 +545,9 @@ function App() {
             <span>
               {voice.live
                 ? voiceLabel
-                : !access.voiceEnabled || !access.guideEnabled
+                : access.checking
+                  ? t("Connecting…", "جارٍ الاتصال…")
+                  : !access.voiceEnabled || !access.guideEnabled
                   ? t("Live session paused", "المحادثة الصوتية متوقفة")
                   : t("Talk to Dhafra", "تحدّث مع ظفرة")}
             </span>
@@ -536,6 +560,7 @@ function App() {
               <AudioLines />
             )}
           </button>
+          )}
           <main className="chat">
             <div className="scroll">
               <div className="thread">
@@ -554,8 +579,12 @@ function App() {
                     </p>
                     <p>
                       {t(
-                        "If you’re trying to find a seller again, even a word from the label can help.",
-                        "إذا كنت تبحث عن بائع من رحلتك، فقد تكفينا كلمة واحدة من الملصق.",
+                        !access.checking && !access.guideEnabled
+                          ? "The AI guide is paused. You can still compare local products, save them and contact a business."
+                          : "If you’re trying to find a seller again, even a word from the label can help.",
+                        !access.checking && !access.guideEnabled
+                          ? "الدليل الذكي متوقف حالياً. يمكنك مقارنة المنتجات المحلية وحفظها والتواصل مع البائع."
+                          : "إذا كنت تبحث عن بائع من رحلتك، فقد تكفينا كلمة واحدة من الملصق.",
                       )}
                     </p>
                   </div>
