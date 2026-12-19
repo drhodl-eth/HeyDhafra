@@ -45,9 +45,13 @@ Try each example in a new conversation. These are results from checks on 15 Dece
 
 ## Alternatives
 
-[Ask Abu Dhabi](https://visitabudhabi.ae/en/plan-your-trip/essential-info/ask-abu-dhabi) already offers personalised travel advice and saved favourites. [Google Lens](https://search.google/ways-to-search/lens/) can help when you have a photo. [Google Maps](https://support.google.com/maps/answer/7280933) can take you back to a place you saved.
+**A visitor wants to buy from the same Liwa producer again. A similar gift from another shop would miss the point.**
 
-HeyDhafra starts with what a visitor remembers when they have neither a photo nor a saved place. A question about the filling narrows the search. The visitor can check the seller’s listing, keep the exact item and ask for it again. Coverage is the main constraint. The [directory](catalog.js) currently includes two food producers, one tour operator, Tel Moreeb and the festival. Only the tour operator has confirmed participation.
+[Ask Abu Dhabi](https://visitabudhabi.ae/en/plan-your-trip/essential-info/ask-abu-dhabi/) helps visitors plan trips and save favourites. [Google Lens](https://search.google/ways-to-search/lens/) can search from a photo, and [Google Maps](https://support.google.com/maps/answer/7280933) can reopen a saved place. [ChatGPT](https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search) can find products, save them and show where to buy them. If the visitor knows the seller, [contacting the shop directly](https://liwadates.com/contact-us/) may be quickest.
+
+HeyDhafra connects those steps when the name is missing. A visitor remembers nuts and a leather box. The guide explains why Liwa Dates Factory fits both clues. The visitor can check the listing, save the dates under that business and reopen a WhatsApp draft naming the item. The enquiry goes to the selected local seller only when the visitor sends it.
+
+The pilot covers [two food producers](catalog.js). The guide can suggest a likely seller but cannot verify a past purchase. Liwa Adventures is the only confirmed pilot partner.
 
 ## Running the pilot
 
