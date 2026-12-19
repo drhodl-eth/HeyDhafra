@@ -1,6 +1,6 @@
 # HeyDhafra
 
-[Open the app](https://heydhafra.com/app/) · [Watch the demo (70 seconds)](https://raw.githubusercontent.com/drhodl-eth/HeyDhafra/main/evidence/demo.mp4) · [Pitch deck](evidence/HeyDhafra.pdf) · [Pilot confirmation](evidence/partnership.md)
+[Open the app](https://heydhafra.com/app/) · [Watch the demo (2 min 5 sec)](https://raw.githubusercontent.com/drhodl-eth/HeyDhafra/main/evidence/demo.mp4) · [Pitch deck](evidence/HeyDhafra.pdf) · [Pilot confirmation](evidence/partnership.md)
 
 **Tatweer Hackathon, Edition 2 · Track 2 Community**
 
@@ -19,7 +19,9 @@ HeyDhafra helps visitors find the seller again. Describe a purchase in English o
   <img src="evidence/saved.png" width="38%" alt="The saved product includes a WhatsApp enquiry for dates stuffed with nuts." />
 </p>
 
-The screenshots and video come from a demo on 19 December. The purchase is fictional. A product match cannot establish who sold the box or whether the producer attended the festival.
+The [video](evidence/demo.mp4) recreates a voice session using the app’s interface and actual guide responses to a simulated purchase. The three voices are synthetic (Fish Audio). Timing is edited. The screenshots show a separate run. A match cannot confirm a past purchase or festival attendance.
+
+[English captions](evidence/HeyDhafra.en.srt) · Music by Ahjay Stelino, “Driving Ambition” from [Mixkit](https://mixkit.co/free-stock-music/instrument/strings/).
 
 ## Changes since Milestone 3
 

@@ -1,0 +1,198 @@
+1
+00:00:01,650 --> 00:00:03,330
+A box of dates from Liwa.
+
+2
+00:00:03,330 --> 00:00:04,850
+You'd love to buy another one.
+
+3
+00:00:04,850 --> 00:00:06,476
+But who sold it to you?
+
+4
+00:00:06,996 --> 00:00:08,356
+For a small producer,
+
+5
+00:00:08,356 --> 00:00:10,836
+a forgotten name can mean a lost order.
+
+6
+00:00:10,836 --> 00:00:13,068
+That's why I built HeyDhafra.
+
+7
+00:00:13,668 --> 00:00:16,468
+You can type, share a photo,
+or just talk.
+
+8
+00:00:16,468 --> 00:00:18,059
+Let's try a live session.
+
+9
+00:00:18,939 --> 00:00:21,179
+Visitor: I bought a
+box of dates in Liwa.
+
+10
+00:00:21,179 --> 00:00:23,114
+Can you help me find the seller?
+
+11
+00:00:23,974 --> 00:00:25,974
+Dhafra: I can help narrow it down.
+
+12
+00:00:25,974 --> 00:00:28,661
+What do you remember
+about the packaging?
+
+13
+00:00:29,311 --> 00:00:31,791
+Visitor: It was a custom
+leather gift box.
+
+14
+00:00:31,791 --> 00:00:34,183
+The dates were stuffed with nuts.
+
+15
+00:00:35,123 --> 00:00:39,630
+Dhafra: A leather gift box with
+nut-filled dates fits Liwa Dates Factory
+
+16
+00:00:39,630 --> 00:00:42,861
+in Muzairah, which offers
+custom gift boxes,
+
+17
+00:00:42,861 --> 00:00:46,091
+leather boxes and nut-filled dates.
+
+18
+00:00:46,091 --> 00:00:49,321
+I cannot confirm from this alone
+that it was your purchase,
+
+19
+00:00:49,321 --> 00:00:51,450
+but it is a strong match.
+
+20
+00:00:52,300 --> 00:00:55,340
+That's a lead. You can check
+the seller's own listing before
+
+21
+00:00:55,340 --> 00:00:56,464
+you get in touch.
+
+22
+00:00:56,944 --> 00:00:59,504
+Now, say you want the
+same gift next month.
+
+23
+00:00:59,504 --> 00:01:02,304
+Save the dates stuffed with nuts.
+When you come back,
+
+24
+00:01:02,304 --> 00:01:05,182
+the shop and the exact
+item are right here.
+
+25
+00:01:05,662 --> 00:01:09,742
+One tap prepares a WhatsApp message
+asking about price and availability.
+
+26
+00:01:09,742 --> 00:01:11,552
+You decide whether to send it.
+
+27
+00:01:12,402 --> 00:01:15,042
+Two people tried the prototype
+with different clues.
+
+28
+00:01:15,042 --> 00:01:17,762
+One had part of a label
+for freeze-dried figs.
+
+29
+00:01:17,762 --> 00:01:19,522
+The other remembered a gift box.
+
+30
+00:01:19,522 --> 00:01:22,012
+Both reached a producer's contact page.
+
+31
+00:01:22,492 --> 00:01:24,812
+Their feedback led to three changes.
+
+32
+00:01:24,812 --> 00:01:27,612
+You can now compare six products,
+open a map,
+
+33
+00:01:27,612 --> 00:01:30,598
+and save the specific item
+you want to order again.
+
+34
+00:01:31,448 --> 00:01:33,848
+The same idea works for experiences.
+
+35
+00:01:33,848 --> 00:01:36,968
+Liwa Adventures joined our
+free pilot and chose WhatsApp
+
+36
+00:01:36,968 --> 00:01:38,399
+for tour enquiries.
+
+37
+00:01:38,879 --> 00:01:41,999
+Ask about a desert safari, and
+you can check availability,
+
+38
+00:01:41,999 --> 00:01:45,038
+prices and pickup directly
+with the team in Liwa.
+
+39
+00:01:45,768 --> 00:01:47,928
+The guide works in English and Arabic.
+
+40
+00:01:47,928 --> 00:01:49,288
+There's no account to create,
+
+41
+00:01:49,288 --> 00:01:51,619
+and your trip journal
+lives in your browser.
+
+42
+00:01:52,099 --> 00:01:55,379
+Next, we'll ask local businesses
+how many enquiries turn
+
+43
+00:01:55,379 --> 00:01:57,233
+into orders or bookings.
+
+44
+00:01:58,183 --> 00:02:01,814
+Explore Al Dhafra.
+Stay connected with HeyDhafra.
+
