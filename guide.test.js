@@ -133,3 +133,24 @@ test("Order links only use known products and localised text", () => {
     }
   }
 });
+
+test("Guide sends bounded context and excludes unrelated browser data", async t => {
+  const {turn, requests} = fixture(t, {decision:"clarify", ids:[], reply:"Which box?"});
+  const history = Array.from({length:11}, (_,i) => ({
+    user:true, text:i ? "x".repeat(801) : "old-message", privateField:"outside-context",
+  }));
+  await turn("unused", {
+    history, saved:["liwa", "liwa", "unknown"],
+    journal:Array.from({length:7}, (_,i) => ({
+      recorded:"2026-12-19", note:i < 6 ? "a".repeat(251) : "old-note",
+    })),
+    currentNote:"b".repeat(251), products:{liwa:["nuts"]},
+  });
+  const [context] = requests;
+  assert.deepEqual(Object.keys(context).sort(),
+    ["conversation","currentNote","journal","language","saved","today"]);
+  assert.deepEqual(context.saved,["liwa"]);
+  assert.equal(context.currentNote,"b".repeat(250));
+  assert.deepEqual(context.conversation,Array(10).fill(["visitor","x".repeat(800)]));
+  assert.deepEqual(context.journal,Array(6).fill({recorded:"2026-12-19",note:"a".repeat(250)}));
+});

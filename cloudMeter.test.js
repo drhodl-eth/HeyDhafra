@@ -42,3 +42,26 @@ test("Cloud ledger persists across restarts and respects session, IP, global, ti
   now += 60001;
   buy("e","three","anthropic",1);
 });
+
+test("Usage rows keep hashed identifiers and no visitor content", t => {
+  const db = new DatabaseSync(":memory:");
+  t.after(() => db.close());
+  const meter = cloudMeter({
+    exec(query, ...args) {
+      const rows = db.prepare(query).all(...args);
+      return {one:()=>rows[0], toArray:()=>rows};
+    },
+  });
+  const id = "synthetic-session", ip = "192.0.2.12";
+  meter.reserve("anthropic", 1, 100, {id, ip, text:"synthetic-message"});
+  const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all();
+  assert.deepEqual(tables.map(row => row.name), ["recent","signing","totals"]);
+  const recent = db.prepare("SELECT * FROM recent").get();
+  const totals = db.prepare("SELECT * FROM totals").all();
+  assert.deepEqual(Object.keys(recent).sort(), ["ms","network","session"]);
+  assert.deepEqual(Object.keys(totals[0]).sort(), ["day","provider","scope","spent"]);
+  assert.equal(totals.length,3);
+  for (const value of [id,ip,"synthetic-message"]) {
+    assert.ok(!JSON.stringify([recent,totals]).includes(value));
+  }
+});

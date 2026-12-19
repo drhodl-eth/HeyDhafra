@@ -78,11 +78,30 @@ Before charging, I would compare both models on the same English and Arabic clue
 
 Both testers reached a seller’s contact page. To measure local impact, I would ask participating businesses for aggregate counts of HeyDhafra enquiries that led to repeat orders or bookings. Sales remain unmeasured.
 
-## AI and data
+## AI and privacy
 
-Codex assisted with development and testing. OpenAI image generation produced the illustrations. Claude Haiku 5.5 interprets clues. [The guide](guide.js) filters returned IDs against the directory, and [the interface](Discovery.jsx) gets contact links from those records. Fish Audio handles transcription and speech.
+**No account is required. Your chat history, trip journal and saved items live in this browser.** HeyDhafra has no central archive of visitor conversations or staff dashboard for reading them. You can browse the directory, compare products and save favourites without sending a prompt to an AI provider.
 
-Chat history, saves and trip notes stay in this browser. Up to six short notes, the current note, recent messages, saved IDs and the current resized photo are sent to Anthropic. A day in the journal means the day the visitor shared the detail. Remove notes from Trip journal or delete their source conversations. Fish Audio transcribes microphone clips, then synthesizes replies with Sarah in English and Noura in Arabic. The live session alternates between listening and speaking. Use the microphone for dictation, or the speaker on a reply to play it. Microphone capture requires permission and a secure browser context such as localhost or HTTPS. Photos are omitted from saved history.
+### What happens when you ask the guide
+
+| Feature | What leaves the browser |
+| --- | --- |
+| Text | The server receives up to 10 recent messages, up to six short journal notes, the current note, saved directory IDs and language. It sends this context and the date to Anthropic’s Claude Haiku 5.5, limiting each message to 800 characters and each note to 250. A new chat can draw on earlier notes. |
+| Photo | The browser limits the attached image to 1,050 pixels on its longest side and sends a JPEG with the current question. The app keeps neither photo files nor audio clips in chat history. The conversation may still describe it. |
+| Voice | With microphone permission, Fish Audio receives audio clips through the server for transcription. Submitted transcripts follow the same path as typed messages. Fish Audio also receives the text of replies you play aloud. |
+| External links | Opening WhatsApp passes the destination number and draft to WhatsApp. You choose whether to send it to the business. Map and seller links open external services. |
+
+**What the app stores on the server.** The [usage database](cloudMeter.js) stores counters, timestamps, a signing key and keyed hashes of session IDs and IP addresses for abuse prevention. It stores no chat text, trip notes, saved products, photos or audio. The [session cookie](session.js) lasts 24 hours. The server processes the IP address to enforce limits. These technical records are pseudonymous.
+
+**Your controls.** Delete conversations in **History**, remove notes in **Trip journal** and remove bookmarks in **Saved**. Removing a note leaves the original chat intact. Clear site data to remove all local history on a shared device. Anyone using the same browser profile may otherwise see it.
+
+Local deletion affects this browser. Hosting and AI providers apply their own retention policies. [Anthropic](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) generally deletes API inputs and outputs within 30 days, subject to exceptions. See [Fish Audio’s privacy policy](https://fish.audio/privacy/) for voice processing.
+
+### AI tools used
+
+Claude interprets clues against the [local directory](catalog.js). [The guide](guide.js) filters the model’s suggested IDs, and [the interface](Discovery.jsx) takes contact links from directory records. Fish Audio handles transcription and speech. Codex assisted with implementation, testing and documentation. OpenAI image generation produced the illustrations.
+
+[Guide tests](guide.test.js) check the context sent to Claude. [Usage tests](cloudMeter.test.js) check what the server writes to SQLite. Both run offline with synthetic data.
 
 ## Run locally
 
