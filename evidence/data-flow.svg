@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 494" width="900" height="494" role="img" aria-labelledby="title desc">
+  <title id="title">How a visitor finds a Liwa seller</title>
+  <desc id="desc">The browser passes a clue to the Worker. The Worker checks usage, calls Claude with the directory and filters the returned IDs. Fish Audio processes optional voice. The browser uses the directory to turn the selected business and product IDs into a draft. Only the visitor can send that draft in WhatsApp.</desc>
+  <rect width="900" height="494" rx="16" fill="#f6f3ea"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#193c32">
+    <rect x="22" y="22" width="406" height="124" rx="12" fill="#123f34"/>
+    <g fill="#fff">
+      <text x="44" y="58" font-size="23" font-weight="bold">Visitor’s browser</text>
+      <text x="44" y="91">Typed clue, photo or voice</text>
+      <text x="44" y="119">Local history, notes and bookmarks</text>
+    </g>
+    <rect x="472" y="22" width="406" height="124" rx="12" fill="#fff" stroke="#d4d9d1"/>
+    <text x="494" y="58" font-size="23" font-weight="bold">Cloudflare Worker</text>
+    <text x="494" y="91">Checks session and usage limits</text>
+    <text x="494" y="119">SQLite stores counters and hashes</text>
+    <rect x="472" y="185" width="406" height="124" rx="12" fill="#fff" stroke="#d4d9d1"/>
+    <text x="494" y="221" font-size="23" font-weight="bold">Guide and optional speech</text>
+    <text x="494" y="254">Claude uses clues and local listings</text>
+    <text x="494" y="282">Fish Audio transcribes or speaks</text>
+    <rect x="22" y="185" width="406" height="124" rx="12" fill="#fff" stroke="#d4d9d1"/>
+    <text x="44" y="221" font-size="23" font-weight="bold">Worker checks the reply</text>
+    <text x="44" y="254">A question or a suggested seller</text>
+    <text x="44" y="282">Only known IDs can produce cards</text>
+    <rect x="22" y="348" width="406" height="124" rx="12" fill="#fff" stroke="#d4d9d1"/>
+    <text x="44" y="384" font-size="23" font-weight="bold">Visitor selects an item</text>
+    <text x="44" y="417">The browser pairs seller and item</text>
+    <text x="44" y="445" font-family="monospace" font-size="17">liwa + nuts</text>
+    <rect x="472" y="348" width="406" height="124" rx="12" fill="#e1ece4" stroke="#bbd1c3"/>
+    <text x="494" y="384" font-size="23" font-weight="bold">WhatsApp draft</text>
+    <text x="494" y="417">The directory supplies the number</text>
+    <text x="494" y="445">The visitor reviews and sends</text>
+  </g>
+  <g stroke="#286b53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M435 84h29m-9-9 9 9-9 9"/>
+    <path d="M675 152v26m-9-9 9 9 9-9"/>
+    <path d="M465 247h-29m9-9-9 9 9 9"/>
+    <path d="M225 315v26m-9-9 9 9 9-9"/>
+    <path d="M435 410h29m-9-9 9 9-9 9"/>
+  </g>
+</svg>

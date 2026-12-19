@@ -1,6 +1,6 @@
 # HeyDhafra
 
-[Open the app](https://heydhafra.com/app/) · [Watch the demo (2 min 5 sec)](https://raw.githubusercontent.com/drhodl-eth/HeyDhafra/main/evidence/demo.mp4) · [Pitch deck](evidence/HeyDhafra.pdf) · [Pilot confirmation](evidence/partnership.md)
+[Open the app](https://heydhafra.com/app/) · [Guide for judges](JUDGES.md) · [Watch the demo (2 min 5 sec)](https://raw.githubusercontent.com/drhodl-eth/HeyDhafra/main/evidence/demo.mp4) · [Pitch deck](evidence/HeyDhafra.pdf) · [Pilot confirmation](evidence/partnership.md)
 
 **Tatweer Hackathon, Edition 2 · Track 2 Community**
 
@@ -25,7 +25,7 @@ The [video](evidence/demo.mp4) recreates a voice session using the app’s inter
 
 ## Changes since Milestone 3
 
-Two people independently tried simulated purchases as returning visitors. **Both reported reaching a producer’s contact page without knowing the seller’s name.** Only the first identified the business in writing.
+Two people independently tried simulated purchases as returning visitors. **Both reported reaching a producer’s contact page without knowing the seller’s name.** The first named Ghanayem Farm in writing. The second described the suggested seller without naming it.
 
 | Starting clue | What the tester wanted next | What changed |
 | --- | --- | --- |
@@ -38,12 +38,12 @@ Two people independently tried simulated purchases as returning visitors. **Both
 
 ## How far can a clue take you?
 
-Try each example in a new conversation. These are results from checks on 15 December. The wording can vary.
+Choose **Settings > New conversation** for each example. Earlier notes can still influence the guide. These examples were checked again on 19 December. The wording can vary.
 
 - **A specific label.** “Freeze-Dried Turkey Brown Figs, 25 g” led to Ghanayem Farm. The variety and weight match its listing.
 - **Only a colour.** A blue box with no other details gave no seller card. The [early storyboard](storyboard.md) used a fictional box. Colour alone cannot identify a producer in the live directory.
-- **A missing product.** A request for a honey seller returned no match. There is no honey listing.
-- **A photo.** Try [this unlabelled box](public/dates.jpg). The guide should ask for another clue.
+- **A missing product.** A request for a honey seller returned no seller card. There is no honey listing.
+- **A photo.** Try [this unlabelled box](public/dates.jpg). The guide asked for another clue.
 
 ## Alternatives
 
@@ -78,7 +78,7 @@ Keep basic access free, with a limited allowance for a standard model. Test zero
 
 Before charging, I would compare both models on the same English and Arabic clues, including cases where the seller is missing. I would measure correct matches, wrong referrals and cost per correct match. A paid option only makes sense if it improves results enough for visitors to choose it. I would test whether credit sales cover provider fees and subsidise free searches before expanding.
 
-Both testers reached a seller’s contact page. To measure local impact, I would ask participating businesses for aggregate counts of HeyDhafra enquiries that led to repeat orders or bookings. Sales remain unmeasured.
+Both testers reported reaching a seller’s contact page. To measure local impact, I would ask participating businesses for aggregate counts of HeyDhafra enquiries that led to repeat orders or bookings. Sales remain unmeasured.
 
 ## AI and privacy
 
